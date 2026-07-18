@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.env*
+artifacts/
+data/raw/
+data/processed/
+docs/
+scripts/
+*.tsbuildinfo

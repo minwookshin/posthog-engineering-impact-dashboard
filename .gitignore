@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vercel/
+*.tsbuildinfo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Regenerable analysis data
+data/raw/
+data/processed/candidate_authors.json
+data/processed/candidate_prs.json
+data/processed/dashboard_data.json
+
+# Temporary outputs and failed experiments
+artifacts/
+*.tmp
+*.log
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/

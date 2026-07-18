@@ -1,0 +1,462 @@
+{
+  "modelVersion": "initiative-portfolio-v1",
+  "window": {
+    "start": "2026-04-19",
+    "end": "2026-07-18",
+    "inclusiveDays": 91
+  },
+  "profiles": {
+    "lricoy": {
+      "name": "Lucas Ricoy",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/2034367?v=4",
+      "profileUrl": "https://github.com/lricoy"
+    },
+    "estefaniarabadan": {
+      "name": "estefania",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/10627591?v=4",
+      "profileUrl": "https://github.com/estefaniarabadan"
+    },
+    "meikelmosby": {
+      "name": "Meikel Ratz",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/8418536?v=4",
+      "profileUrl": "https://github.com/meikelmosby"
+    },
+    "pauldambra": {
+      "name": "Paul D'Ambra",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/984817?v=4",
+      "profileUrl": "https://github.com/pauldambra"
+    },
+    "matheus-vb": {
+      "name": "Matheus Batista",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/88170905?v=4",
+      "profileUrl": "https://github.com/matheus-vb"
+    }
+  },
+  "rankingRule": {
+    "summary": "Rank the strongest verified initiative first, then the second, then the third. Activity volume never enters the ordering.",
+    "initiativeScore": "outcomeTier × scope",
+    "outcomeTiers": {
+      "3": "Observed: quantified production outcome with a credible causal link",
+      "2": "Verified: material outcome or preventive control is live, but the post-rollout delta is not observed",
+      "1": "Foundation: local, limited, shadow-only, or default-off progress",
+      "0": "Insufficient public evidence"
+    },
+    "scope": {
+      "3": "Cross-product, shared critical path, or many customer teams",
+      "2": "One product or subsystem",
+      "1": "Local surface"
+    },
+    "evidenceOrder": [
+      "observed",
+      "verified_live",
+      "public_launch",
+      "foundation"
+    ],
+    "attribution": "The PR author receives lead attribution. Builder or multiplier credit is added only when public evidence identifies a distinct causal contribution; none was required to determine this top 5.",
+    "tieBreak": "Compare score portfolios lexicographically. For an exact tie, use evidence class and then explicitly quantified production coverage; never PR, commit, review, or line counts."
+  },
+  "initiatives": [
+    {
+      "id": "web-analytics-no-join",
+      "engineer": "lricoy",
+      "title": "Made core Web Analytics queries dramatically cheaper across Cloud",
+      "domain": "Web analytics",
+      "status": "live",
+      "outcomeTier": 3,
+      "scope": 3,
+      "score": 9,
+      "evidenceClass": "observed",
+      "coverageTieBreak": 3,
+      "coverageLabel": "All eligible US/EU Cloud teams; 374 teams observed at the 50% checkpoint",
+      "headlineMetric": "p95 3.6s → 815ms",
+      "outcome": "At 50% US rollout, the no-join path cut paths-tile p95 by 4.4×, p99 by 3.2×, and peak memory by 45×; overview peak memory fell 114×. It served 374 teams with zero query-level fast-path failures before expanding to 100% of US and EU Cloud.",
+      "activationEvidence": "PR #70940 set US Cloud to 100%; #71299 extended 100% to EU. Both deploy comments show successful prod-us and prod-eu deployments.",
+      "causalEvidence": "A staged team-level rollout compared the old join path with the new path and published p50/p95/p99, memory, served-team, failure, and bucket-integrity checks.",
+      "scopeRationale": "The rollout covers all eligible Cloud teams and approximately 86% of user-facing Web Analytics queries reaching ClickHouse.",
+      "caveat": "The fast path applies to eligible unfiltered queries; filtered and unsupported shapes deliberately retain the join path.",
+      "clusterRationale": "Implementation, deterministic rollout, observability, US expansion, and EU expansion are one staged outcome and count once.",
+      "pullRequests": [70746, 70906, 70934, 70940, 71299],
+      "sources": [
+        {"label": "Production evidence and US rollout", "url": "https://github.com/PostHog/posthog/pull/70940"},
+        {"label": "EU rollout", "url": "https://github.com/PostHog/posthog/pull/71299"},
+        {"label": "US/EU deployment record", "url": "https://github.com/PostHog/posthog/pull/71299#issuecomment-4985697875"}
+      ]
+    },
+    {
+      "id": "web-analytics-bot-intelligence",
+      "engineer": "lricoy",
+      "title": "Turned bot traffic from noise into an analyzable product surface",
+      "domain": "Web analytics",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 2,
+      "score": 4,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "Bot detection graduated to GA",
+      "outcome": "Shipped bot classification, crawler tables, detail views, HogQL operators, live tiles, and published-IP classification, then graduated the query functions to GA.",
+      "activationEvidence": "The GA change removed beta-level constraints from the bot-detection HogQL functions on the live product path.",
+      "causalEvidence": "The PR series links a production user-agent gap analysis to classifiers, product surfaces, and the GA transition.",
+      "scopeRationale": "A complete capability inside Web Analytics, not a shared cross-product path.",
+      "caveat": "Public data verifies launch and coverage mechanics, not adoption or revenue impact.",
+      "clusterRationale": "Classifier, query, and UI PRs form one product capability.",
+      "pullRequests": [55529, 55861, 56095, 56578, 57065, 64127, 68232, 68660],
+      "sources": [
+        {"label": "Bot analytics UI", "url": "https://github.com/PostHog/posthog/pull/55861"},
+        {"label": "GA transition", "url": "https://github.com/PostHog/posthog/pull/64127"},
+        {"label": "Published-IP detection", "url": "https://github.com/PostHog/posthog/pull/68232"}
+      ]
+    },
+    {
+      "id": "vercel-log-drain-controls",
+      "engineer": "lricoy",
+      "title": "Made Vercel log drains more attributable and controllable",
+      "domain": "Data pipelines",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 2,
+      "score": 4,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "4 linked delivery improvements",
+      "outcome": "Added invocation identifiers, configurable distinct-id behavior, person-processing control, and page-route filtering to the Vercel log-drain source.",
+      "activationEvidence": "The controls are wired into the production source configuration rather than a shadow path.",
+      "causalEvidence": "Each PR closes a concrete attribution, identity, cost, or event-volume gap in the same source.",
+      "scopeRationale": "One data-pipeline integration.",
+      "caveat": "No public adoption metric is available.",
+      "clusterRationale": "The four PRs improve one source and count as one initiative.",
+      "pullRequests": [55843, 57678, 64607, 68798],
+      "sources": [
+        {"label": "Invocation attribution", "url": "https://github.com/PostHog/posthog/pull/55843"},
+        {"label": "Person-processing control", "url": "https://github.com/PostHog/posthog/pull/64607"}
+      ]
+    },
+    {
+      "id": "warehouse-loader-recovery",
+      "engineer": "estefaniarabadan",
+      "title": "Recovered and hardened the V3 warehouse loader across regions",
+      "domain": "Data warehouse",
+      "status": "live",
+      "outcomeTier": 3,
+      "scope": 3,
+      "score": 9,
+      "evidenceClass": "observed",
+      "coverageTieBreak": 2,
+      "coverageLabel": "All US/EU warehouse-loader fleets; customer-team count not public",
+      "headlineMetric": "48h backlog drained in ~90m",
+      "outcome": "After a multi-day loader outage, the state-backed claim path took claim polls from minutes to sub-second, drained a 48-hour backlog in about 90 minutes, and eliminated the poll-timeout livelock class. US and EU fleets soaked successfully before the legacy reader was removed.",
+      "activationEvidence": "The merge gate records US and EU fleet flips plus clean audits; the final PR deployed successfully to prod-us and prod-eu.",
+      "causalEvidence": "The series began from a measured 46-hour zero-throughput incident, added failure visibility, then canaried and rolled out the indexed state path before deleting the slow fallback.",
+      "scopeRationale": "The warehouse loader is a shared customer data path across both Cloud regions.",
+      "caveat": "Public evidence gives fleet and backlog outcomes, but not the number of customer teams represented by the backlog.",
+      "clusterRationale": "Outage hardening, state schema, canary, rollout, and fallback removal are one recovery program.",
+      "pullRequests": [68570, 68595, 68848, 69010, 69170, 69678],
+      "sources": [
+        {"label": "46-hour outage hardening", "url": "https://github.com/PostHog/posthog/pull/68848"},
+        {"label": "Measured fleet rollout", "url": "https://github.com/PostHog/posthog/pull/69678"},
+        {"label": "Production deployment", "url": "https://github.com/PostHog/posthog/pull/69678#issuecomment-4933535651"}
+      ]
+    },
+    {
+      "id": "warehouse-incremental-correctness",
+      "engineer": "estefaniarabadan",
+      "title": "Protected incremental imports from skips and premature cursor moves",
+      "domain": "Data warehouse",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 2,
+      "score": 4,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "3 source families + V3 cursor lifecycle",
+      "outcome": "Fixed inclusive-cursor duplication in MySQL, Snowflake, and BigQuery and later staged cursor advancement until consumer completion so failed loads cannot move the checkpoint prematurely.",
+      "activationEvidence": "Both fixes replace active incremental-sync behavior and deployed through the normal Cloud path.",
+      "causalEvidence": "The controls target explicit duplicate/skip and retry-corruption failure modes with end-to-end state transitions.",
+      "scopeRationale": "A core behavior inside the warehouse subsystem.",
+      "caveat": "No public count of prevented bad syncs is available.",
+      "clusterRationale": "Both changes protect incremental cursor correctness and count once.",
+      "pullRequests": [57601, 65169],
+      "sources": [
+        {"label": "Strict incremental cursors", "url": "https://github.com/PostHog/posthog/pull/57601"},
+        {"label": "Cursor promotion after load", "url": "https://github.com/PostHog/posthog/pull/65169"}
+      ]
+    },
+    {
+      "id": "warehouse-schema-automation",
+      "engineer": "estefaniarabadan",
+      "title": "Reduced setup work for large warehouse sources",
+      "domain": "Data warehouse",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 2,
+      "score": 4,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "Bulk enable + automatic new-schema sync",
+      "outcome": "Added bulk schema enablement with default sync settings and automatically enrolled newly discovered schemas for configured sources.",
+      "activationEvidence": "Both capabilities are user-facing production paths merged at the end of the window.",
+      "causalEvidence": "The PRs remove repeated per-schema configuration work in the same setup workflow.",
+      "scopeRationale": "One product workflow in Data Warehouse.",
+      "caveat": "The public window ends soon after launch, so adoption is not yet measurable.",
+      "clusterRationale": "Bulk and automatic enrollment are one schema-management outcome.",
+      "pullRequests": [71652, 71853],
+      "sources": [
+        {"label": "Bulk schema enablement", "url": "https://github.com/PostHog/posthog/pull/71652"},
+        {"label": "Auto-sync new schemas", "url": "https://github.com/PostHog/posthog/pull/71853"}
+      ]
+    },
+    {
+      "id": "workflows-wait-until-incident",
+      "engineer": "meikelmosby",
+      "title": "Resolved a silent Workflows failure affecting 33 customer orgs",
+      "domain": "Workflows",
+      "status": "live",
+      "outcomeTier": 3,
+      "scope": 3,
+      "score": 9,
+      "evidenceClass": "observed",
+      "coverageTieBreak": 1,
+      "coverageLabel": "33 affected customer organizations",
+      "headlineMetric": "11,920 affected invocations",
+      "outcome": "Diagnosed and removed deduplication logic that silently discarded legitimate Wait Until resumes. The public post-mortem reports 48 workflows across 33 customer organizations and 11,920 affected invocations.",
+      "activationEvidence": "The rollback deployed to prod-us and prod-eu on April 22; the product later linked affected users to the public post-mortem.",
+      "causalEvidence": "New observability identified the exact dedup block, and the rollback removed the incompatible ID-dependent logic.",
+      "scopeRationale": "A customer-facing execution failure across dozens of organizations on a critical messaging path.",
+      "caveat": "The incident count measures affected invocations, not lost revenue or all downstream customer consequences.",
+      "clusterRationale": "Observability, rollback, replay support, and disclosure respond to one incident and count once.",
+      "pullRequests": [55282, 55672, 55728, 57459],
+      "sources": [
+        {"label": "Public post-mortem", "url": "https://posthog.com/handbook/company/post-mortems/2026-04-27-workflow-wait-until-condition"},
+        {"label": "Root-cause rollback", "url": "https://github.com/PostHog/posthog/pull/55672"},
+        {"label": "Production deployment", "url": "https://github.com/PostHog/posthog/pull/55672#issuecomment-4294403168"}
+      ]
+    },
+    {
+      "id": "email-fair-dequeue",
+      "engineer": "meikelmosby",
+      "title": "Prevented large tenants from starving small email workloads",
+      "domain": "Workflows",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 2,
+      "score": 4,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "Fair dequeue enabled in every environment",
+      "outcome": "Introduced per-team round-robin ordering for the email queue and, after rollout, removed the flag so every environment always uses fair dequeue.",
+      "activationEvidence": "PR #65976 states the rollout was complete and made fairness intrinsic to the email queue.",
+      "causalEvidence": "Adversarial queue tests cover the 2-million-vs-1 noisy-neighbor case, multi-team waves, retries, and routed jobs.",
+      "scopeRationale": "One shared queue within Workflows/CDP.",
+      "caveat": "No public before/after small-tenant latency metric is available.",
+      "clusterRationale": "Rate limiting, schema, ordering, and rollout are one queue-fairness initiative.",
+      "pullRequests": [63480, 64284, 63909, 65976],
+      "sources": [
+        {"label": "Fair-dequeue design", "url": "https://github.com/PostHog/posthog/pull/63909"},
+        {"label": "Full rollout", "url": "https://github.com/PostHog/posthog/pull/65976"}
+      ]
+    },
+    {
+      "id": "email-bounce-prevention",
+      "engineer": "meikelmosby",
+      "title": "Made MX validation an always-on email safety control",
+      "domain": "Workflows",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 2,
+      "score": 4,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "Rollout gates removed",
+      "outcome": "Added email-domain MX validation to prevent hard bounces, then made the control always-on and surfaced prevented bounces in product metrics.",
+      "activationEvidence": "PR #69179 explicitly removes rollout gates and enables validation everywhere.",
+      "causalEvidence": "The validator intercepts a specific failure mode and emits a visible prevented-bounce outcome.",
+      "scopeRationale": "A safety control for the Workflows email subsystem.",
+      "caveat": "Public data does not expose the number of bounces prevented.",
+      "clusterRationale": "Validator, rollout, and reporting are one preventive initiative.",
+      "pullRequests": [67638, 69179, 69259],
+      "sources": [
+        {"label": "MX validation", "url": "https://github.com/PostHog/posthog/pull/67638"},
+        {"label": "Always-on rollout", "url": "https://github.com/PostHog/posthog/pull/69179"}
+      ]
+    },
+    {
+      "id": "authenticated-home-latency",
+      "engineer": "pauldambra",
+      "title": "Removed repeated backend stalls from the authenticated home path",
+      "domain": "Application platform",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 3,
+      "score": 6,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "Up to 570ms + 532ms removed",
+      "outcome": "Production traces found redundant broker and database work on every authenticated render. The PR series removed two Celery round-trips and cached stable organization/team values with write-time invalidation.",
+      "activationEvidence": "The changes deployed to both Cloud regions on May 4-5.",
+      "causalEvidence": "Individual production spans identified costs up to 570ms and 532ms; the implementation removes those exact calls from the render path.",
+      "scopeRationale": "The authenticated home response is a shared application entry path.",
+      "caveat": "The public PRs report pre-change traces, not an aggregate post-deploy p95.",
+      "clusterRationale": "Broker removal and serializer caches came from one home-view trace investigation and count once.",
+      "pullRequests": [57491, 57608, 57610],
+      "sources": [
+        {"label": "Broker round-trip removal", "url": "https://github.com/PostHog/posthog/pull/57491"},
+        {"label": "Team serializer cache", "url": "https://github.com/PostHog/posthog/pull/57610"},
+        {"label": "Production deployment", "url": "https://github.com/PostHog/posthog/pull/57610#issuecomment-4378520022"}
+      ]
+    },
+    {
+      "id": "streaming-db-connection-safety",
+      "engineer": "pauldambra",
+      "title": "Closed a repo-wide DB pool exhaustion path in streaming APIs",
+      "domain": "Application platform",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 3,
+      "score": 6,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "Every direct streaming response now blocked in CI",
+      "outcome": "Introduced one wrapper that releases request-thread DB connections before long-lived streaming responses and added a blocking Semgrep rule so new direct constructors cannot bypass it.",
+      "activationEvidence": "The code migrated active stream sites, the enforcement rule covers the repository, and the PR deployed to both Cloud regions.",
+      "causalEvidence": "The audit found active endpoints pinning PgBouncer slots for the lifetime of SSE streams; the wrapper and CI rule remove and prevent the exact pattern.",
+      "scopeRationale": "A shared platform safeguard across SSE, audio, and proxy streaming paths.",
+      "caveat": "As preventive work, it has no public recurrence-rate metric.",
+      "clusterRationale": "Wrapper, migration, and enforcement rule form one preventive control.",
+      "pullRequests": [66813],
+      "sources": [
+        {"label": "Control and coverage", "url": "https://github.com/PostHog/posthog/pull/66813"},
+        {"label": "Production deployment", "url": "https://github.com/PostHog/posthog/pull/66813#issuecomment-4836252601"}
+      ]
+    },
+    {
+      "id": "toolbar-clickmap-performance",
+      "engineer": "pauldambra",
+      "title": "Removed the visible bottleneck in 5,000-row clickmaps",
+      "domain": "Toolbar",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 2,
+      "score": 4,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "851ms → 262ms serialization",
+      "outcome": "Replaced 50,000 Django model allocations and a DRF serialization pass with response-shaped parsing, while trimming unused attributes and keeping API compatibility.",
+      "activationEvidence": "The optimized endpoint and toolbar consumer deployed to both regions.",
+      "causalEvidence": "The benchmark reproduces the exact production path and verifies byte-identical output; tracing was added before the optimization.",
+      "scopeRationale": "One high-cost toolbar/clickmap subsystem.",
+      "caveat": "The 3.3× figure is a controlled benchmark of the production code path, not fleet telemetry after deploy.",
+      "clusterRationale": "Matching, tracing, and serialization work target one clickmap latency bottleneck.",
+      "pullRequests": [67549, 67752, 67755],
+      "sources": [
+        {"label": "Measured endpoint optimization", "url": "https://github.com/PostHog/posthog/pull/67755"},
+        {"label": "Production deployment", "url": "https://github.com/PostHog/posthog/pull/67755#issuecomment-4869732260"}
+      ]
+    },
+    {
+      "id": "feature-flags-redis-hotspot",
+      "engineer": "matheus-vb",
+      "title": "Removed a Redis hotspot that doubled feature-flag p99",
+      "domain": "Feature flags",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 3,
+      "score": 6,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "p99 ~94ms → ~200ms incident path removed",
+      "outcome": "A full-set ZRANGE rose to 2-8 calls/s, consumed roughly 22% of a single-threaded Redis loop, and drove thousands of timeout errors. The fix replaced the request-path O(n) fetch with O(log n) ZSCORE membership checks.",
+      "activationEvidence": "The fix deployed to prod-us and prod-eu on April 24.",
+      "causalEvidence": "Redis slowlog attribution showed more than 99% of entries from the command; the new code removes that command from the signal-fired hot path.",
+      "scopeRationale": "The shared Redis instance also served feature-flag billing operations, making this a cross-service critical path.",
+      "caveat": "The PR documents the incident and causal fix but not the post-deploy p99 recovery curve.",
+      "clusterRationale": "Hotspot diagnosis and membership-path replacement are one initiative.",
+      "pullRequests": [56255],
+      "sources": [
+        {"label": "Incident diagnosis and fix", "url": "https://github.com/PostHog/posthog/pull/56255"},
+        {"label": "Production deployment", "url": "https://github.com/PostHog/posthog/pull/56255#issuecomment-4316688174"}
+      ]
+    },
+    {
+      "id": "remote-config-cache-warmth",
+      "engineer": "matheus-vb",
+      "title": "Prevented long-tail flag teams from falling back to S3",
+      "domain": "Feature flags",
+      "status": "live",
+      "outcomeTier": 2,
+      "scope": 3,
+      "score": 6,
+      "evidenceClass": "verified_live",
+      "headlineMetric": "Hourly refresh + daily cleanup for every team",
+      "outcome": "Closed the only hot flag-cache path with no expiry tracking: unchanged teams now refresh Redis TTLs, hourly work repairs near-expiry entries, and daily cleanup removes stale tracking state.",
+      "activationEvidence": "The scheduled refresh and cleanup tasks are registered in the active scheduler and deployed to both Cloud regions.",
+      "causalEvidence": "The failure mode was explicit: synchronized 30-day expiries sent long-tail teams to S3 until manual warming. The control covers that exact cache and all team keys.",
+      "scopeRationale": "Remote config is a shared delivery path for feature-flag teams.",
+      "caveat": "No public count of avoided S3 fallbacks or latency change is available.",
+      "clusterRationale": "Expiry tracking, refresh, cleanup, and warm-command support form one control.",
+      "pullRequests": [65340],
+      "sources": [
+        {"label": "Cache coverage and scheduler", "url": "https://github.com/PostHog/posthog/pull/65340"},
+        {"label": "Production deployment", "url": "https://github.com/PostHog/posthog/pull/65340#issuecomment-4783291896"}
+      ]
+    },
+    {
+      "id": "feature-flag-definition-cache",
+      "engineer": "matheus-vb",
+      "title": "Built a cross-request cache for compiled flag definitions",
+      "domain": "Feature flags",
+      "status": "limited",
+      "outcomeTier": 1,
+      "scope": 1,
+      "score": 1,
+      "evidenceClass": "foundation",
+      "headlineMetric": "Expected 29-40% hot-path CPU reduction",
+      "outcome": "Avoids repeated regex compilation, decompression, and deserialization by caching prepared definitions by team and etag.",
+      "activationEvidence": "The PR explicitly requests canary validation; no public full-rollout or post-canary outcome was found in the window.",
+      "causalEvidence": "A 15-minute production profile identified the costs, but the expected reduction remains a forecast in public evidence.",
+      "scopeRationale": "Limited evidence caps both outcome and scope credit despite a potentially broad target.",
+      "caveat": "This is intentionally capped as foundation work under the activation gate.",
+      "clusterRationale": "Cache implementation and etag support are one initiative.",
+      "pullRequests": [54793, 57049, 57193],
+      "sources": [
+        {"label": "Profile and cache design", "url": "https://github.com/PostHog/posthog/pull/54793"}
+      ]
+    }
+  ],
+  "nearCutoff": [
+    {
+      "engineer": "ablaszkiewicz",
+      "portfolio": [6, 4, 4],
+      "reason": "The Error Tracking query improvement is strong and fully deployed, but the next public initiatives are product-scoped and do not match the second cross-system 6-point outcome held by ranks 4-5.",
+      "source": "https://github.com/PostHog/posthog/pull/58785"
+    },
+    {
+      "engineer": "jose-sequeira",
+      "portfolio": [6, 4, 4],
+      "reason": "Rust HogVM became the primary executor with a 6.7× local benchmark, but the public evidence does not show a second independent, fully activated 6-point outcome in the window.",
+      "source": "https://github.com/PostHog/posthog/pull/70070"
+    },
+    {
+      "engineer": "rnegron",
+      "portfolio": [6, 4, 4],
+      "reason": "The frontend build peak-memory reduction is measured and deployed, while Engineering Analytics is a substantial launch without a comparable production outcome measurement yet.",
+      "source": "https://github.com/PostHog/posthog/pull/60115"
+    }
+  ],
+  "sensitivity": [
+    {
+      "test": "Remove all changelog evidence",
+      "result": "Top 5 unchanged",
+      "why": "No ranked engineer depends on changelog count or changelog inclusion for their strongest portfolio evidence."
+    },
+    {
+      "test": "Split every staged rollout PR",
+      "result": "Top 5 unchanged",
+      "why": "Dependent implementation, rollout, and cleanup PRs are deliberately recombined into one outcome-level initiative."
+    },
+    {
+      "test": "Count only observed outcomes",
+      "result": "Ranks 1-3 remain; 4-5 become unrankable",
+      "why": "Public data has post-rollout outcome measurements for the top three, while ranks 4-5 rely on verified live controls and causal pre-change evidence."
+    },
+    {
+      "test": "Downgrade every shared-infrastructure scope from 3 to 2",
+      "result": "Ranks 1-3 remain above the cutoff; ranks 4-5 are less stable",
+      "why": "The leaders retain observed 6-point initiatives and additional verified work; the cutoff is more sensitive to private adoption and service telemetry."
+    }
+  ],
+  "limitations": [
+    "Public GitHub evidence cannot see private customer feedback, revenue, on-call leadership, planning, mentoring, or work in other repositories.",
+    "A production deployment proves activation, not success; the model only upgrades to Observed when a public post-rollout outcome is available.",
+    "This is a ranking of publicly verifiable 90-day impact, not a performance evaluation of PostHog employees."
+  ]
+}
